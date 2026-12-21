@@ -2,7 +2,7 @@
 
 ## Requirements
 
-* PHP 5.6+
+* PHP 8.4+
 * Composer
 * WP CLI
 

@@ -4,7 +4,7 @@ Tags: ecommerce, online store, sell online, storefront, retail, online shop, big
 Requires at least: 5.2
 Tested up to: 6.7
 Stable tag: 5.1.4
-Requires PHP: 7.4.0
+Requires PHP: 8.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 

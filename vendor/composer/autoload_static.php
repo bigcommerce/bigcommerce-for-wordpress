@@ -11,24 +11,24 @@ class ComposerStaticInite3b7bc6dcf7f80d1326d7975fb9f5e3f
     );
 
     public static $prefixLengthsPsr4 = array (
-        'P' => 
+        'P' =>
         array (
             'Psr\\Log\\' => 8,
             'Psr\\Container\\' => 14,
         ),
-        'M' => 
+        'M' =>
         array (
             'Monolog\\' => 8,
         ),
-        'F' => 
+        'F' =>
         array (
             'Firebase\\JWT\\' => 13,
         ),
-        'D' => 
+        'D' =>
         array (
             'Dotenv\\' => 7,
         ),
-        'B' => 
+        'B' =>
         array (
             'Bigcommerce\\Test\\' => 17,
             'BigCommerce\\Api\\v3\\' => 19,
@@ -37,51 +37,51 @@ class ComposerStaticInite3b7bc6dcf7f80d1326d7975fb9f5e3f
     );
 
     public static $prefixDirsPsr4 = array (
-        'Psr\\Log\\' => 
+        'Psr\\Log\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/log/Psr/Log',
         ),
-        'Psr\\Container\\' => 
+        'Psr\\Container\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/container/src',
         ),
-        'Monolog\\' => 
+        'Monolog\\' =>
         array (
             0 => __DIR__ . '/..' . '/monolog/monolog/src/Monolog',
         ),
-        'Firebase\\JWT\\' => 
+        'Firebase\\JWT\\' =>
         array (
             0 => __DIR__ . '/..' . '/firebase/php-jwt/src',
         ),
-        'Dotenv\\' => 
+        'Dotenv\\' =>
         array (
             0 => __DIR__ . '/..' . '/vlucas/phpdotenv/src',
         ),
-        'Bigcommerce\\Test\\' => 
+        'Bigcommerce\\Test\\' =>
         array (
             0 => __DIR__ . '/..' . '/bigcommerce/api/test',
         ),
-        'BigCommerce\\Api\\v3\\' => 
+        'BigCommerce\\Api\\v3\\' =>
         array (
             0 => __DIR__ . '/..' . '/moderntribe/bigcommerce-api-php-v3/src',
         ),
-        'BigCommerce\\' => 
+        'BigCommerce\\' =>
         array (
             0 => __DIR__ . '/../..' . '/src/BigCommerce',
         ),
     );
 
     public static $prefixesPsr0 = array (
-        'P' => 
+        'P' =>
         array (
-            'Pimple' => 
+            'Pimple' =>
             array (
                 0 => __DIR__ . '/..' . '/pimple/pimple/src',
             ),
         ),
-        'B' => 
+        'B' =>
         array (
-            'Bigcommerce' => 
+            'Bigcommerce' =>
             array (
                 0 => __DIR__ . '/..' . '/bigcommerce/api/src',
             ),

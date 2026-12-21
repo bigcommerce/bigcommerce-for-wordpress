@@ -18,7 +18,7 @@ class Base_Client extends ApiClient {
 	 *
 	 * @param Configuration $config config for this ApiClient
 	 */
-	public function __construct( Configuration $config = null ) {
+	public function __construct( ?Configuration $config = null ) {
 		parent::__construct( $config );
 	}
 
