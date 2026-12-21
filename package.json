@@ -23,12 +23,12 @@
   "_bc_admin_pcss_path": "assets/pcss/admin/",
   "_bc_plugin_path": "./",
   "engines": {
-    "node": "8.9.3",
-    "npm": "5.5.1"
+    "node": ">=24"
   },
   "scripts": {},
   "resolutions": {
-    "babel-core": "^7.0.0-bridge.0"
+    "babel-core": "^7.0.0-bridge.0",
+    "cross-spawn": "^7.0.6"
   },
   "dependencies": {
     "@babel/runtime": "^7.0.0-beta.39",
