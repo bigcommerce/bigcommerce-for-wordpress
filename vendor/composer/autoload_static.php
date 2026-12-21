@@ -6,10 +6,6 @@ namespace Composer\Autoload;
 
 class ComposerStaticInite3b7bc6dcf7f80d1326d7975fb9f5e3f
 {
-    public static $files = array (
-        '5255c38a0faeba867671b61dfda6d864' => __DIR__ . '/..' . '/paragonie/random_compat/lib/random.php',
-    );
-
     public static $prefixLengthsPsr4 = array (
         'P' =>
         array (
@@ -30,7 +26,6 @@ class ComposerStaticInite3b7bc6dcf7f80d1326d7975fb9f5e3f
         ),
         'B' =>
         array (
-            'Bigcommerce\\Test\\' => 17,
             'BigCommerce\\Api\\v3\\' => 19,
             'BigCommerce\\' => 12,
         ),
@@ -56,10 +51,6 @@ class ComposerStaticInite3b7bc6dcf7f80d1326d7975fb9f5e3f
         'Dotenv\\' =>
         array (
             0 => __DIR__ . '/..' . '/vlucas/phpdotenv/src',
-        ),
-        'Bigcommerce\\Test\\' =>
-        array (
-            0 => __DIR__ . '/..' . '/bigcommerce/api/test',
         ),
         'BigCommerce\\Api\\v3\\' =>
         array (
@@ -992,12 +983,14 @@ class ComposerStaticInite3b7bc6dcf7f80d1326d7975fb9f5e3f
         'Bigcommerce\\Api\\Resources\\OptionSetOption' => __DIR__ . '/..' . '/bigcommerce/api/src/Bigcommerce/Api/Resources/OptionSetOption.php',
         'Bigcommerce\\Api\\Resources\\OptionValue' => __DIR__ . '/..' . '/bigcommerce/api/src/Bigcommerce/Api/Resources/OptionValue.php',
         'Bigcommerce\\Api\\Resources\\Order' => __DIR__ . '/..' . '/bigcommerce/api/src/Bigcommerce/Api/Resources/Order.php',
+        'Bigcommerce\\Api\\Resources\\OrderCoupons' => __DIR__ . '/..' . '/bigcommerce/api/src/Bigcommerce/Api/Resources/OrderCoupons.php',
         'Bigcommerce\\Api\\Resources\\OrderProduct' => __DIR__ . '/..' . '/bigcommerce/api/src/Bigcommerce/Api/Resources/OrderProduct.php',
         'Bigcommerce\\Api\\Resources\\OrderStatus' => __DIR__ . '/..' . '/bigcommerce/api/src/Bigcommerce/Api/Resources/OrderStatus.php',
         'Bigcommerce\\Api\\Resources\\Page' => __DIR__ . '/..' . '/bigcommerce/api/src/Bigcommerce/Api/Resources/Page.php',
         'Bigcommerce\\Api\\Resources\\Product' => __DIR__ . '/..' . '/bigcommerce/api/src/Bigcommerce/Api/Resources/Product.php',
         'Bigcommerce\\Api\\Resources\\ProductConfigurableField' => __DIR__ . '/..' . '/bigcommerce/api/src/Bigcommerce/Api/Resources/ProductConfigurableField.php',
         'Bigcommerce\\Api\\Resources\\ProductCustomField' => __DIR__ . '/..' . '/bigcommerce/api/src/Bigcommerce/Api/Resources/ProductCustomField.php',
+        'Bigcommerce\\Api\\Resources\\ProductGoogleProductSearch' => __DIR__ . '/..' . '/bigcommerce/api/src/Bigcommerce/Api/Resources/ProductGoogleProductSearch.php',
         'Bigcommerce\\Api\\Resources\\ProductImage' => __DIR__ . '/..' . '/bigcommerce/api/src/Bigcommerce/Api/Resources/ProductImage.php',
         'Bigcommerce\\Api\\Resources\\ProductOption' => __DIR__ . '/..' . '/bigcommerce/api/src/Bigcommerce/Api/Resources/ProductOption.php',
         'Bigcommerce\\Api\\Resources\\ProductReview' => __DIR__ . '/..' . '/bigcommerce/api/src/Bigcommerce/Api/Resources/ProductReview.php',
@@ -1012,31 +1005,6 @@ class ComposerStaticInite3b7bc6dcf7f80d1326d7975fb9f5e3f
         'Bigcommerce\\Api\\Resources\\SkuOption' => __DIR__ . '/..' . '/bigcommerce/api/src/Bigcommerce/Api/Resources/SkuOption.php',
         'Bigcommerce\\Api\\Resources\\TaxClass' => __DIR__ . '/..' . '/bigcommerce/api/src/Bigcommerce/Api/Resources/TaxClass.php',
         'Bigcommerce\\Api\\ServerError' => __DIR__ . '/..' . '/bigcommerce/api/src/Bigcommerce/Api/ServerError.php',
-        'Bigcommerce\\Test\\Unit\\Api\\ClientTest' => __DIR__ . '/..' . '/bigcommerce/api/test/Unit/Api/ClientTest.php',
-        'Bigcommerce\\Test\\Unit\\Api\\ResourceTest' => __DIR__ . '/..' . '/bigcommerce/api/test/Unit/Api/ResourceTest.php',
-        'Bigcommerce\\Test\\Unit\\Api\\Resources\\BrandTest' => __DIR__ . '/..' . '/bigcommerce/api/test/Unit/Api/Resources/BrandTest.php',
-        'Bigcommerce\\Test\\Unit\\Api\\Resources\\CategoryTest' => __DIR__ . '/..' . '/bigcommerce/api/test/Unit/Api/Resources/CategoryTest.php',
-        'Bigcommerce\\Test\\Unit\\Api\\Resources\\CouponTest' => __DIR__ . '/..' . '/bigcommerce/api/test/Unit/Api/Resources/CouponTest.php',
-        'Bigcommerce\\Test\\Unit\\Api\\Resources\\CurrencyTest' => __DIR__ . '/..' . '/bigcommerce/api/test/Unit/Api/Resources/CurrencyTest.php',
-        'Bigcommerce\\Test\\Unit\\Api\\Resources\\CustomerTest' => __DIR__ . '/..' . '/bigcommerce/api/test/Unit/Api/Resources/CustomerTest.php',
-        'Bigcommerce\\Test\\Unit\\Api\\Resources\\OptionSetOptionTest' => __DIR__ . '/..' . '/bigcommerce/api/test/Unit/Api/Resources/OptionSetOptionTest.php',
-        'Bigcommerce\\Test\\Unit\\Api\\Resources\\OptionSetTest' => __DIR__ . '/..' . '/bigcommerce/api/test/Unit/Api/Resources/OptionSetTest.php',
-        'Bigcommerce\\Test\\Unit\\Api\\Resources\\OptionTest' => __DIR__ . '/..' . '/bigcommerce/api/test/Unit/Api/Resources/OptionTest.php',
-        'Bigcommerce\\Test\\Unit\\Api\\Resources\\OptionValueTest' => __DIR__ . '/..' . '/bigcommerce/api/test/Unit/Api/Resources/OptionValueTest.php',
-        'Bigcommerce\\Test\\Unit\\Api\\Resources\\OrderTest' => __DIR__ . '/..' . '/bigcommerce/api/test/Unit/Api/Resources/OrderTest.php',
-        'Bigcommerce\\Test\\Unit\\Api\\Resources\\PageTest' => __DIR__ . '/..' . '/bigcommerce/api/test/Unit/Api/Resources/PageTest.php',
-        'Bigcommerce\\Test\\Unit\\Api\\Resources\\ProductCustomFieldTest' => __DIR__ . '/..' . '/bigcommerce/api/test/Unit/Api/Resources/ProductCustomFieldTest.php',
-        'Bigcommerce\\Test\\Unit\\Api\\Resources\\ProductImageTest' => __DIR__ . '/..' . '/bigcommerce/api/test/Unit/Api/Resources/ProductImageTest.php',
-        'Bigcommerce\\Test\\Unit\\Api\\Resources\\ProductOptionTest' => __DIR__ . '/..' . '/bigcommerce/api/test/Unit/Api/Resources/ProductOptionTest.php',
-        'Bigcommerce\\Test\\Unit\\Api\\Resources\\ProductTest' => __DIR__ . '/..' . '/bigcommerce/api/test/Unit/Api/Resources/ProductTest.php',
-        'Bigcommerce\\Test\\Unit\\Api\\Resources\\ResourceTestBase' => __DIR__ . '/..' . '/bigcommerce/api/test/Unit/Api/Resources/ResourceTestBase.php',
-        'Bigcommerce\\Test\\Unit\\Api\\Resources\\RuleConditionTest' => __DIR__ . '/..' . '/bigcommerce/api/test/Unit/Api/Resources/RuleConditionTest.php',
-        'Bigcommerce\\Test\\Unit\\Api\\Resources\\RuleTest' => __DIR__ . '/..' . '/bigcommerce/api/test/Unit/Api/Resources/RuleTest.php',
-        'Bigcommerce\\Test\\Unit\\Api\\Resources\\ShipmentTest' => __DIR__ . '/..' . '/bigcommerce/api/test/Unit/Api/Resources/ShipmentTest.php',
-        'Bigcommerce\\Test\\Unit\\Api\\Resources\\ShippingMethodTest' => __DIR__ . '/..' . '/bigcommerce/api/test/Unit/Api/Resources/ShippingMethodTest.php',
-        'Bigcommerce\\Test\\Unit\\Api\\Resources\\ShippingZoneTest' => __DIR__ . '/..' . '/bigcommerce/api/test/Unit/Api/Resources/ShippingZoneTest.php',
-        'Bigcommerce\\Test\\Unit\\Api\\Resources\\SkuOptionTest' => __DIR__ . '/..' . '/bigcommerce/api/test/Unit/Api/Resources/SkuOptionTest.php',
-        'Bigcommerce\\Test\\Unit\\Api\\Resources\\SkuTest' => __DIR__ . '/..' . '/bigcommerce/api/test/Unit/Api/Resources/SkuTest.php',
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
         'Dotenv\\Dotenv' => __DIR__ . '/..' . '/vlucas/phpdotenv/src/Dotenv.php',
         'Dotenv\\Exception\\ExceptionInterface' => __DIR__ . '/..' . '/vlucas/phpdotenv/src/Exception/ExceptionInterface.php',
@@ -1047,9 +1015,11 @@ class ComposerStaticInite3b7bc6dcf7f80d1326d7975fb9f5e3f
         'Dotenv\\Loader' => __DIR__ . '/..' . '/vlucas/phpdotenv/src/Loader.php',
         'Dotenv\\Validator' => __DIR__ . '/..' . '/vlucas/phpdotenv/src/Validator.php',
         'Firebase\\JWT\\BeforeValidException' => __DIR__ . '/..' . '/firebase/php-jwt/src/BeforeValidException.php',
+        'Firebase\\JWT\\CachedKeySet' => __DIR__ . '/..' . '/firebase/php-jwt/src/CachedKeySet.php',
         'Firebase\\JWT\\ExpiredException' => __DIR__ . '/..' . '/firebase/php-jwt/src/ExpiredException.php',
         'Firebase\\JWT\\JWK' => __DIR__ . '/..' . '/firebase/php-jwt/src/JWK.php',
         'Firebase\\JWT\\JWT' => __DIR__ . '/..' . '/firebase/php-jwt/src/JWT.php',
+        'Firebase\\JWT\\JWTExceptionWithPayloadInterface' => __DIR__ . '/..' . '/firebase/php-jwt/src/JWTExceptionWithPayloadInterface.php',
         'Firebase\\JWT\\Key' => __DIR__ . '/..' . '/firebase/php-jwt/src/Key.php',
         'Firebase\\JWT\\SignatureInvalidException' => __DIR__ . '/..' . '/firebase/php-jwt/src/SignatureInvalidException.php',
         'Monolog\\ErrorHandler' => __DIR__ . '/..' . '/monolog/monolog/src/Monolog/ErrorHandler.php',

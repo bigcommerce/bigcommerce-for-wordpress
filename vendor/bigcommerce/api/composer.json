@@ -2,34 +2,41 @@
     "name": "bigcommerce/api",
     "type": "library",
     "description": "Enables PHP applications to communicate with the Bigcommerce API.",
-    "keywords": ["api", "http", "rest", "ecommerce", "business"],
-    "homepage": "http://developer.bigcommerce.com",
+    "keywords": [
+        "api",
+        "http",
+        "rest",
+        "ecommerce",
+        "business"
+    ],
+    "homepage": "https://developer.bigcommerce.com",
     "license": "MIT",
     "authors": [
         {
             "name": "Bigcommerce",
-            "homepage": "http://www.bigcommerce.com"
+            "homepage": "https://www.bigcommerce.com"
         }
     ],
     "require": {
-        "php": ">=5.3.0",
-        "firebase/php-jwt": "~3.0|~5.0",
-        "paragonie/random_compat": "~1.4|~2.0"
+        "php": ">=8.1",
+        "firebase/php-jwt": "~5.0 || ~6.0 || ^7.0",
+        "ext-curl": "*"
     },
     "require-dev": {
-        "phpunit/phpunit": "4.5.*",
-        "satooshi/php-coveralls": "1.0",
-        "codeless/jugglecode": "1.0"
+        "friendsofphp/php-cs-fixer": "^3.13",
+        "php-coveralls/php-coveralls": "^2.7",
+        "phpunit/phpunit": "^10.0",
+        "phpstan/phpstan": "^2.0",
+        "rector/rector": "^2.0"
     },
     "autoload": {
         "psr-0": {
             "Bigcommerce": "src/"
-        },
+        }
+    },
+    "autoload-dev": {
         "psr-4": {
             "Bigcommerce\\Test\\": "test/"
         }
-    },
-    "scripts": {
-        "test": "phpunit"
     }
 }
