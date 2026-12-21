@@ -124,10 +124,16 @@ class AMP_Cart_Controller extends Proxy_Controller {
 			],
 		];
 
+		// The cart ID comes from the request and becomes part of the upstream URL.
+		if ( ! $this->is_valid_segment( $cart_id ) ) {
+			return rest_ensure_response( null );
+		}
+
 		$request = new WP_REST_Request(
 			'GET',
-			sprintf( '/%scarts/%s?%s', trailingslashit( $this->proxy_base ), $cart_id, http_build_query( $query_params ) ),
+			sprintf( '/%scarts/%s', trailingslashit( $this->proxy_base ), $cart_id )
 		);
+		$request->set_query_params( $query_params );
 
 		$response = rest_do_request( $request );
 
