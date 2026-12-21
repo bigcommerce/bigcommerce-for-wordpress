@@ -1,5 +1,10 @@
 # Changelog
 
+## [5.1.4]
+
+### Fixed
+- Improved validation of REST API proxy requests.
+
 ## [5.1.3]
 
 ### Fixed
