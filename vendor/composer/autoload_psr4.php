@@ -11,7 +11,6 @@ return array(
     'Monolog\\' => array($vendorDir . '/monolog/monolog/src/Monolog'),
     'Firebase\\JWT\\' => array($vendorDir . '/firebase/php-jwt/src'),
     'Dotenv\\' => array($vendorDir . '/vlucas/phpdotenv/src'),
-    'Bigcommerce\\Test\\' => array($vendorDir . '/bigcommerce/api/test'),
     'BigCommerce\\Api\\v3\\' => array($vendorDir . '/moderntribe/bigcommerce-api-php-v3/src'),
     'BigCommerce\\' => array($baseDir . '/src/BigCommerce'),
 );

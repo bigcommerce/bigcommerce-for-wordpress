@@ -8,7 +8,7 @@ As with any WordPress plugin, upload the plugin ZIP file to the
 
 ### System Requirements
 
-* PHP: 7.4+
+* PHP: 8.4+
 * MySQL: 5.6+ (or MariaDB version 10.1+)
 * WordPress: 5.8+
 * SSL

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/10.5/phpunit.xsd" backupGlobals="true" colors="true" bootstrap="vendor/autoload.php" cacheDirectory=".phpunit.cache" backupStaticProperties="true" requireCoverageMetadata="false">
+  <coverage>
+    <report>
+      <clover outputFile="build/logs/clover.xml"/>
+      <html outputDirectory="test/reports/coverage/"/>
+      <php outputFile="build/logs/coverage.cov"/>
+      <text outputFile="build/logs/coverage.txt" showUncoveredFiles="false"/>
+    </report>
+  </coverage>
+  <logging>
+    <junit outputFile="test/reports/junit.xml"/>
+  </logging>
+  <testsuites>
+    <testsuite name="test">
+      <directory>test/</directory>
+    </testsuite>
+  </testsuites>
+  <source>
+    <include>
+      <directory suffix=".php">src/</directory>
+    </include>
+  </source>
+</phpunit>

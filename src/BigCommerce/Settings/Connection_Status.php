@@ -113,7 +113,7 @@ class Connection_Status {
 	 *
 	 * @return string
 	 */
-	private function connection_failed_message( $show_notice = false, \Exception $e = null ) {
+	private function connection_failed_message( $show_notice = false, ?\Exception $e = null ) {
 		$status = '<p class="bigcommerce-connection-status__message bigcommerce-connection-status__message-failed">' . __( 'Not Connected', 'bigcommerce' ) . '</p>';
 		$notice = '';
 		if ( $show_notice ) {

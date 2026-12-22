@@ -1105,7 +1105,7 @@ class Product {
 	 *
 	 * @return Product|array
 	 */
-	public static function by_product_id( $product_id, \WP_Term $channel = null, $query_args = [] ) {
+	public static function by_product_id( $product_id, ?\WP_Term $channel = null, $query_args = [] ) {
 
 		if ( empty( $product_id ) ) {
 			throw new \InvalidArgumentException( __( 'Product ID must be a positive integer', 'bigcommerce' ) );
@@ -1125,7 +1125,7 @@ class Product {
 	 *
 	 * @return Product|array
 	 */
-	public static function by_product_sku( $product_sku, \WP_Term $channel = null, $query_args = [] ) {
+	public static function by_product_sku( $product_sku, ?\WP_Term $channel = null, $query_args = [] ) {
 
 		if ( empty( $product_sku ) ) {
 			throw new \InvalidArgumentException( __( 'Product SKU is missing', 'bigcommerce' ) );
@@ -1146,7 +1146,7 @@ class Product {
 	 *
 	 * @return Product|array
 	 */
-	private static function by_product_meta( $meta_key, $meta_value, \WP_Term $channel = null, $query_args = [] ) {
+	private static function by_product_meta( $meta_key, $meta_value, ?\WP_Term $channel = null, $query_args = [] ) {
 
 		$args = [
 			'meta_query'     => [

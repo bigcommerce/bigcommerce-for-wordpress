@@ -3,9 +3,9 @@
 Plugin Name:  BigCommerce for WordPress
 Description:  Scale your ecommerce business with WordPress on the front-end and BigCommerce on the back end. Free up server resources from things like catalog management, processing payments, and managing fulfillment logistics.
 Author:       BigCommerce
-Version:      5.1.4
+Version:      5.2.0
 Author URI:   https://www.bigcommerce.com/wordpress
-Requires PHP: 7.4.0
+Requires PHP: 8.4
 Text Domain:  bigcommerce
 License:      GPLv2 or later
 */
@@ -13,8 +13,8 @@ License:      GPLv2 or later
 use BigCommerce\Pages\Login_Page;
 use BigCommerce\Taxonomies\Channel\BC_Status;
 
-define( 'BIGCOMMERCE_PHP_MINIMUM_VERSION', '7.0' );
-define( 'BIGCOMMERCE_PHP_OPTIMAL_VERSION', '7.4' );
+define( 'BIGCOMMERCE_PHP_MINIMUM_VERSION', '8.4' );
+define( 'BIGCOMMERCE_PHP_OPTIMAL_VERSION', '8.4' );
 define( 'BIGCOMMERCE_WP_MINIMUM_VERSION', '4.8' );
 define( 'BIGCOMMERCE_WP_OPTIMAL_VERSION', '5.8' );
 
