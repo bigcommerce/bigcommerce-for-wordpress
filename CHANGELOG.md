@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.2.0]
+
+### Changed
+- Raised the minimum required PHP version to 8.4.
+- Updated the `bigcommerce/api` and `firebase/php-jwt` libraries and other
+  bundled dependencies.
+- Updated the build toolchain to Node 24.
+
 ## [5.1.4]
 
 ### Fixed
