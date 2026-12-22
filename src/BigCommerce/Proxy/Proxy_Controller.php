@@ -7,12 +7,25 @@
 
 namespace BigCommerce\Proxy;
 
-use WP_REST_Controller, WP_REST_Server, WP_REST_Response, WP_REST_Request;
+use WP_Error, WP_REST_Controller, WP_REST_Server, WP_REST_Response, WP_REST_Request;
 
 /**
  * Proxy_Controller class
  */
 class Proxy_Controller extends WP_REST_Controller {
+
+	/**
+	 * Regex for a single path segment that may be forwarded to the BigCommerce API.
+	 *
+	 * Deliberately excludes dots, percent signs, slashes and backslashes, so a
+	 * segment can never be `.`, `..` or an encoded form of either.
+	 */
+	const SEGMENT_PATTERN = '[A-Za-z0-9_-]+';
+
+	/**
+	 * Top-level BigCommerce API resources the proxy is allowed to reach.
+	 */
+	const ALLOWED_RESOURCES = [ 'catalog', 'channels', 'carts' ];
 
 	/**
 	 * Configuration
@@ -55,12 +68,14 @@ class Proxy_Controller extends WP_REST_Controller {
 		/**
 		 * Proxy for GET requests.
 		 */
-		register_rest_route( $this->proxy_base, '/catalog/.*', $public_args );
-		register_rest_route( $this->proxy_base, '/channels(\/?.*?)', $public_args );
+		$segment = self::SEGMENT_PATTERN;
+
+		register_rest_route( $this->proxy_base, '/catalog(?:/' . $segment . ')+/?', $public_args );
+		register_rest_route( $this->proxy_base, '/channels(?:/' . $segment . ')*/?', $public_args );
 
 		register_rest_route(
 			$this->proxy_base,
-			'/carts(\/?$)',
+			'/carts/?',
 			[
 				[
 					'methods'             => WP_REST_Server::CREATABLE,
@@ -71,7 +86,7 @@ class Proxy_Controller extends WP_REST_Controller {
 		);
 		register_rest_route(
 			$this->proxy_base,
-			'/carts/([^/]*\/?$)',
+			'/carts/' . $segment . '/?',
 			[
 				$public_args,
 				[
@@ -83,7 +98,7 @@ class Proxy_Controller extends WP_REST_Controller {
 		);
 		register_rest_route(
 			$this->proxy_base,
-			'/carts/(.*)/items/(.*)',
+			'/carts/' . $segment . '/items/' . $segment . '/?',
 			[
 				[
 					'methods'             => [ WP_REST_Server::DELETABLE, WP_REST_SERVER::CREATABLE ],
@@ -94,7 +109,7 @@ class Proxy_Controller extends WP_REST_Controller {
 		);
 		register_rest_route(
 			$this->proxy_base,
-			'/carts/(.*)/items',
+			'/carts/' . $segment . '/items/?',
 			[
 				[
 					'methods'             => [ WP_REST_SERVER::CREATABLE ],
@@ -105,7 +120,7 @@ class Proxy_Controller extends WP_REST_Controller {
 		);
 		register_rest_route(
 			$this->proxy_base,
-			'/carts/(.*)/redirect_urls(\/?$)',
+			'/carts/' . $segment . '/redirect_urls/?',
 			[
 				[
 					'methods'             => WP_REST_Server::CREATABLE,
@@ -124,6 +139,9 @@ class Proxy_Controller extends WP_REST_Controller {
 	 */
 	public function create_cart( $request ) {
 		$route = $this->route( $request );
+		if ( is_wp_error( $route ) ) {
+			return $route;
+		}
 
 		$response = wp_remote_request(
 			$route,
@@ -149,6 +167,9 @@ class Proxy_Controller extends WP_REST_Controller {
 	 */
 	public function create_redirect_url( $request ) {
 		$route = $this->route( $request );
+		if ( is_wp_error( $route ) ) {
+			return $route;
+		}
 
 		$response = wp_remote_request(
 			$route,
@@ -169,6 +190,9 @@ class Proxy_Controller extends WP_REST_Controller {
 	 */
 	public function delete_cart( $request ) {
 		$route = $this->route( $request );
+		if ( is_wp_error( $route ) ) {
+			return $route;
+		}
 
 		$response = wp_remote_request(
 			$route,
@@ -189,8 +213,17 @@ class Proxy_Controller extends WP_REST_Controller {
 	 */
 	public function update_cart_item( $request ) {
 		$route = $this->route( $request );
+		if ( is_wp_error( $route ) ) {
+			return $route;
+		}
 
 		if ( $request['cartId'] ) {
+			// The cart ID is substituted into the upstream URL, so it must be a
+			// single safe path segment.
+			if ( ! $this->is_valid_segment( $request['cartId'] ) ) {
+				return $this->invalid_route_error();
+			}
+
 			$route = str_replace( '_cart_id_', $request['cartId'], $route );
 		}
 
@@ -248,6 +281,9 @@ class Proxy_Controller extends WP_REST_Controller {
 	 */
 	public function add_cart_items( $request ) {
 		$route = $this->route( $request );
+		if ( is_wp_error( $route ) ) {
+			return $route;
+		}
 
 		$params = $request->get_body_params();
 		if ( empty( $params ) ) {
@@ -348,6 +384,9 @@ class Proxy_Controller extends WP_REST_Controller {
 
 		// Get the route.
 		$route = $this->route( $request );
+		if ( is_wp_error( $route ) ) {
+			return $route;
+		}
 
 		// We have no results, use the BigCommerce API.
 		if ( is_wp_error( $result ) || empty( $result ) ) {
@@ -663,15 +702,79 @@ class Proxy_Controller extends WP_REST_Controller {
 	}
 
 	/**
+	 * Whether a value is safe to use as a single path segment of an upstream URL.
+	 *
+	 * @param mixed $value Value to check.
+	 *
+	 * @return bool
+	 */
+	protected function is_valid_segment( $value ) {
+		return is_string( $value ) && 1 === preg_match( '#\A' . self::SEGMENT_PATTERN . '\z#', $value );
+	}
+
+	/**
+	 * Error returned when a request does not map to an allowed upstream path.
+	 *
+	 * @return WP_Error
+	 */
+	protected function invalid_route_error() {
+		return new WP_Error(
+			'rest_invalid_proxy_route',
+			__( 'Invalid proxy route.', 'bigcommerce' ),
+			[ 'status' => 400 ]
+		);
+	}
+
+	/**
+	 * Extract the BigCommerce API path from a REST route.
+	 *
+	 * The path is taken from the request, which an attacker controls (WordPress
+	 * also accepts REST routes through the `rest_route` query parameter, where
+	 * no web server path normalization applies). It is only accepted when it
+	 * starts with an allowed resource and every segment is plain: that rules out
+	 * `..` traversal, encoded dots, backslashes, embedded query strings and
+	 * anything else that could address a different upstream resource.
+	 *
+	 * @param string $rest_route The REST route, e.g. /bc/v3/catalog/products/1.
+	 *
+	 * @return string|WP_Error The upstream path without a leading slash, or an error.
+	 */
+	protected function upstream_path( $rest_route ) {
+		$prefix = '/' . trim( $this->proxy_base, '/' ) . '/';
+
+		if ( ! is_string( $rest_route ) || 0 !== strpos( $rest_route, $prefix ) ) {
+			return $this->invalid_route_error();
+		}
+
+		$path    = substr( $rest_route, strlen( $prefix ) );
+		$pattern = sprintf(
+			'#\A(?:%s)(?:/%s)*/?\z#',
+			implode( '|', array_map( 'preg_quote', self::ALLOWED_RESOURCES ) ),
+			self::SEGMENT_PATTERN
+		);
+
+		if ( 1 !== preg_match( $pattern, $path ) ) {
+			return $this->invalid_route_error();
+		}
+
+		return $path;
+	}
+
+	/**
 	 * Given a request, return the real URL.
 	 *
 	 * @param WP_REST_Request $request The request.
 	 *
-	 * @return string
+	 * @return string|WP_Error The upstream URL, or an error if the request does
+	 *                         not map to an allowed upstream path.
 	 */
 	public function route( WP_REST_Request $request ) {
-		$route = str_replace( '/' . $this->proxy_base . '/', '', $request->get_route() );
-		$route = sprintf( '%s%s', trailingslashit( $this->config['host'] ), $route );
+		$path = $this->upstream_path( $request->get_route() );
+		if ( is_wp_error( $path ) ) {
+			return $path;
+		}
+
+		$route = sprintf( '%s%s', trailingslashit( $this->config['host'] ), $path );
 
 		/**
 		 * Filters proxy request url.
